@@ -15,6 +15,7 @@ jobs:
       - run: unzip -o iOSCC.zip
       - run: |
           sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }#g" iOSCC/settings.gradle
+          sed -i 's/^import android.media.MediaMetadata;/import android.media.MediaMetadata;\nimport android.media.session.MediaController;/' iOSCC/app/src/main/java/com/example/ioscc/Panel.java
       - run: cd iOSCC && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
